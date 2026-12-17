@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "rows": 117,
+    "missing_months": 0,
+    "bad_rows_set_aside": 0,
+    "first": "2017-01",
+    "last": "2026-09"
+  },
+  "within_pct_8_in_10_months": 5.0,
+  "backtest_mape_pct": {
+    "Gradient boosting": 4.2,
+    "Holt-Winters smoothing": 3.0,
+    "Same month last year": 2.8
+  },
+  "backtest_peak_season_mape_pct": {
+    "Gradient boosting": 5.3,
+    "Holt-Winters smoothing": 3.3,
+    "Same month last year": 3.3
+  },
+  "best_model": "Same month last year",
+  "forecast_millions": {
+    "2026-10": 4230.0,
+    "2026-11": 3864.0,
+    "2026-12": 2975.0,
+    "2027-01": 2795.0,
+    "2027-02": 2590.0,
+    "2027-03": 3146.0
+  },
+  "facts": {
+    "peak_month_share_pct": 11.4,
+    "peak_month": 5,
+    "apr_to_jul_share_pct": 40.0,
+    "dec_vs_may_pct": 55.0,
+    "last_12m_billion": 47.0,
+    "yoy_last_6m_pct": -0.3,
+    "ontario_share_pct": 33.8
+  },
+  "backtest_forecasts": 144
+}
