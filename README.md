@@ -37,10 +37,10 @@ This is industry data for all home improvement stores in Canada. It is not Home 
 ## How it was built
 
 1. The ingestion step reads the table and checks it. There are 117 months, none missing, and no bad rows. Anything bad would be set aside and counted.
-2. I compared three methods: "same month last year", Holt-Winters smoothing, and gradient boosting. Each one was tested on 144 forecasts made from 24 different starting points, using only data available at the time.
-3. The simple method won. It missed by 2.8% on average. Holt-Winters missed by 3.0% and gradient boosting by 4.2%. With nine years of monthly data there is not enough for the machine learning model to learn more than the yearly pattern, so I kept the simple one. Gradient boosting did worst, most likely because it has about 100 monthly points to learn from and the 2020 to 2021 swings broke the pattern.
+2. I compared four methods: "same month last year", Holt-Winters smoothing, gradient boosting, and a small Keras neural network (one hidden layer of 8 units). Each one was tested on 144 forecasts made from 24 different starting points, using only data available at the time.
+3. The simple method won. It missed by 2.8% on average. Holt-Winters missed by 3.0%, gradient boosting by 4.2% and the Keras network by 4.8%. With nine years of monthly data there is not enough for the learned models to find more than the yearly pattern, so I kept the simple one. The two learned models did worst, most likely because they have about 100 monthly points to learn from and the 2020 to 2021 swings broke the pattern. In the peak season (spring) the Keras network missed by 5.1%, a little better than gradient boosting at 5.3%, and still behind the simple method at 3.3%.
 
-The code is one short script with three tests. It also runs on other provinces and industries, for example `--geo Ontario --code 445` for grocery stores.
+The code is one short script with four tests. The Keras model needs `tensorflow` and is skipped if it is not installed. It also runs on other provinces and industries, for example `--geo Ontario --code 445` for grocery stores.
 
 Run it yourself:
 

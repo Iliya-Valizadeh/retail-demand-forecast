@@ -10,11 +10,13 @@
   "backtest_mape_pct": {
     "Gradient boosting": 4.2,
     "Holt-Winters smoothing": 3.0,
+    "Keras neural network": 4.8,
     "Same month last year": 2.8
   },
   "backtest_peak_season_mape_pct": {
     "Gradient boosting": 5.3,
     "Holt-Winters smoothing": 3.3,
+    "Keras neural network": 5.1,
     "Same month last year": 3.3
   },
   "best_model": "Same month last year",

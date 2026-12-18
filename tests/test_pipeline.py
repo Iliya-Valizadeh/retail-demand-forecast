@@ -23,3 +23,12 @@ def test_backtest_only_scores_unseen_months():
     b = forecast.backtest(s)
     assert b.origin.nunique() == forecast.N_ORIGINS
     assert (b.step.between(1, forecast.HORIZON)).all()
+
+
+def test_keras_model_returns_positive_forecast():
+    import pytest
+    pytest.importorskip("tensorflow")
+    s, _ = forecast.ingest("Canada")
+    pred = forecast.keras_net(s.iloc[:-6], 6)
+    assert len(pred) == 6
+    assert (pred > 0).all()

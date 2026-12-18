@@ -83,8 +83,47 @@ def boosted(train, h):
     return np.array(out)
 
 
+def keras_net(train, h):
+    """Small Keras network on the same year over year ratio as the boosted model."""
+    import os
+    os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+    import tensorflow as tf
+
+    tf.keras.utils.set_random_seed(0)
+    y = train.copy()
+
+    def row(p, hist):
+        prev = hist[p - 1] / hist[p - 13] if (p - 13) in hist.index else 1.0
+        ang = 2 * np.pi * p.month / 12
+        return [np.sin(ang), np.cos(ang), prev]
+
+    rows = [(p, y[p] / y[p - 12]) for p in y.index if (p - 12) in y.index]
+    X = np.array([row(p, y) for p, _ in rows], dtype="float32")
+    t = np.array([r for _, r in rows], dtype="float32")
+    net = tf.keras.Sequential([
+        tf.keras.layers.Input(shape=(3,)),
+        tf.keras.layers.Dense(8, activation="relu"),
+        tf.keras.layers.Dense(1),
+    ])
+    net.compile(optimizer=tf.keras.optimizers.Adam(0.01), loss="mse")
+    net.fit(X, t, epochs=150, batch_size=16, verbose=0)
+    out, hist = [], y.copy()
+    for _ in range(h):
+        p = hist.index[-1] + 1
+        r = float(net.predict(np.array([row(p, hist)], dtype="float32"), verbose=0)[0, 0])
+        v = hist[p - 12] * r
+        hist.loc[p] = v
+        out.append(v)
+    return np.array(out)
+
+
 MODELS = {"Same month last year": seasonal_naive, "Holt-Winters smoothing": ets,
           "Gradient boosting": boosted}
+try:
+    import tensorflow  # noqa: F401
+    MODELS["Keras neural network"] = keras_net
+except ImportError:
+    pass
 
 
 def backtest(s):
