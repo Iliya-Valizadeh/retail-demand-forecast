@@ -42,6 +42,8 @@ This is industry data for all home improvement stores in Canada. It is not Home 
 
 The code is one short script with four tests. The Keras model needs `tensorflow` and is skipped if it is not installed. It also runs on other provinces and industries, for example `--geo Ontario --code 445` for grocery stores.
 
+Every number above is listed with its source in [CLAIMS.md](CLAIMS.md).
+
 Run it yourself:
 
 ```
