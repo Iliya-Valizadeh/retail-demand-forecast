@@ -12,5 +12,5 @@ jobs:
         with:
           python-version: "3.11"
       # TensorFlow is left out on purpose: the Keras test skips without it.
-      - run: pip install pandas numpy statsmodels scikit-learn matplotlib pytest
+      - run: pip install pandas numpy statsmodels scikit-learn matplotlib pytest fastapi httpx
       - run: python -m pytest -q

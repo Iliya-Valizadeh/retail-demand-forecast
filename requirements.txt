@@ -5,3 +5,6 @@ scikit-learn
 matplotlib
 pytest
 tensorflow
+fastapi
+httpx
+uvicorn

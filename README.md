@@ -26,6 +26,22 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 
 In past tests the average miss was 2.8% (mean absolute percentage error). 8 out of 10 months landed within 5%, and the range column uses that 5%, which is the 80th percentile of the test errors. The data ends in September 2026, which is the latest month Statistics Canada has published.
 
+## Use it as an API
+
+`api.py` serves the forecast over HTTP with FastAPI, so another program can ask for it.
+
+```
+pip install fastapi uvicorn
+uvicorn api:app
+```
+
+Then open `http://127.0.0.1:8000/forecast?geo=Ontario&months=6`, or `/docs` for the
+interactive page. It uses the method that did best in the tests. It only gives a likely
+range for Canada, because that is the only series the backtest measured, and it says so in
+the reply. Bad input gets a clear error: an unknown province returns 404, and asking for
+more than a year ahead returns 422. Five tests in `tests/test_api.py` check this and check
+that the API gives the same numbers as the script.
+
 ## What I would do next
 
 With a team's own sales I would forecast by store and department, then add weather and promotions. Industry totals hide most of what matters at that level.
