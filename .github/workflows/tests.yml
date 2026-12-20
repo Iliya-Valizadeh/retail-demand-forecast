@@ -14,3 +14,14 @@ jobs:
       # TensorFlow is left out on purpose: the Keras test skips without it.
       - run: pip install pandas numpy statsmodels scikit-learn matplotlib pytest fastapi httpx
       - run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t forecast-api .
+      - run: docker run -d -p 8000:8000 --name api forecast-api
+      - run: |
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf "localhost:8000/forecast?months=3" | python3 -c "import json,sys; d=json.load(sys.stdin); assert len(d['forecast'])==3 and d['forecast'][0]['month']=='2026-10'; print(d['forecast'][0])"
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'localhost:8000/forecast?geo=Atlantis')" = "404"

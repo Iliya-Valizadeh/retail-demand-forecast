@@ -42,6 +42,15 @@ the reply. Bad input gets a clear error: an unknown province returns 404, and as
 more than a year ahead returns 422. Five tests in `tests/test_api.py` check this and check
 that the API gives the same numbers as the script.
 
+It also runs in Docker:
+
+```
+docker build -t forecast-api .
+docker run -p 8000:8000 forecast-api
+```
+
+CI builds the image on every push, starts it, and calls it to check the first forecast month and the 404 for an unknown province.
+
 ## What I would do next
 
 With a team's own sales I would forecast by store and department, then add weather and promotions. Industry totals hide most of what matters at that level.
