@@ -7,7 +7,7 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 ## The short answer
 
 - Spring is the business. April to July brings 40% of the year's sales. May alone brings 11.4%.
-- Winter is slow. December sales are about half of May.
+- Winter is slow. December sales are about 55% of May.
 - Sales are flat. The last six months are 0.3% below the same months a year ago.
 - Ontario is a third of the country. It makes up 33.8% of sales.
 
@@ -24,7 +24,7 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 | Feb 2027 | $2.6 billion | 2.5 to 2.7 |
 | Mar 2027 | $3.1 billion | 3.0 to 3.3 |
 
-In past tests the average miss was 2.8% (mean absolute percentage error). 8 out of 10 months landed within 5%, and the range column uses that 5%, which is the 80th percentile of the test errors. The data ends in September 2026, which is the latest month Statistics Canada has published.
+In past tests the average miss was 2.8% (mean absolute percentage error). 8 out of 10 months landed within 5%, and the range column uses that 5%, which is the 80th percentile of the test errors. That 5% is measured on the same backtest the 8 out of 10 comes from, over 144 forecasts from 24 overlapping starting points, so it is not a fresh test. The data ends in September 2026, which is the latest month Statistics Canada has published.
 
 ## Use it as an API
 
