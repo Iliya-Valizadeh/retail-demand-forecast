@@ -1,0 +1,44 @@
+name: refresh
+# On the 25th of each month, pull the newest Statistics Canada table, check it, refit,
+# score the published forecast against any new month, and open a pull request.
+on:
+  schedule:
+    - cron: "0 14 25 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy statsmodels scikit-learn matplotlib pytest fastapi httpx tensorflow-cpu
+      - name: Download, validate, refit, re-score
+        run: python refresh.py
+      - run: python -m pytest -q
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Nothing changed."; exit 0; fi
+          branch="refresh-$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Refresh data and live check for $(date +%Y-%m)"
+          git push origin "$branch"
+          python - > body.md <<'PY'
+          import json
+          lc = json.load(open("live_check.json"))
+          print("Newest month published:", lc["latest_month_published"])
+          print("Months scored against published forecasts:", lc["months_scored"])
+          print("Inside the stated range:", lc["inside_range"])
+          for r in lc["scored"]:
+              print(f"- {r['month']}: forecast {r['forecast_millions']}, published {r['actual_millions']}, miss {r['miss_pct']:+.2f}%")
+          PY
+          gh pr create --title "Refresh data and live check for $(date +%Y-%m)" --body-file body.md

@@ -7,15 +7,33 @@
     "last": "2026-09"
   },
   "within_pct_8_in_10_months": 5.0,
+  "range_coverage": {
+    "width_pct": 5.0,
+    "target": 0.8,
+    "forecasts": 144,
+    "coverage": 0.764,
+    "by_step": {
+      "1": 0.75,
+      "2": 0.75,
+      "3": 0.75,
+      "4": 0.75,
+      "5": 0.792,
+      "6": 0.792
+    },
+    "first_12_origins": 0.764,
+    "last_12_origins": 0.764
+  },
   "backtest_mape_pct": {
     "Gradient boosting": 4.2,
     "Holt-Winters smoothing": 3.0,
+    "Keras LSTM": 3.2,
     "Keras neural network": 4.8,
     "Same month last year": 2.8
   },
   "backtest_peak_season_mape_pct": {
     "Gradient boosting": 5.3,
     "Holt-Winters smoothing": 3.3,
+    "Keras LSTM": 2.9,
     "Keras neural network": 5.1,
     "Same month last year": 3.3
   },

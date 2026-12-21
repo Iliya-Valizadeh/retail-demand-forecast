@@ -27,7 +27,8 @@ def test_forecast_matches_the_script_and_has_a_range_for_canada():
     assert [x["millions"] for x in body["forecast"]] == [round(float(v), 1) for v in expected]
     first = body["forecast"][0]
     assert first["low"] < first["millions"] < first["high"]
-    assert body["data_ends"] == "2026-09" and body["forecast"][0]["month"] == "2026-10"
+    assert body["data_ends"] == str(s.index[-1])
+    assert body["forecast"][0]["month"] == str(s.index[-1] + 1)
 
 
 def test_other_provinces_get_no_range():

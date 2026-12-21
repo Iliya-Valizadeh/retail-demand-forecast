@@ -1,0 +1,19 @@
+{
+  "latest_month_published": "2026-10",
+  "months_scored": 1,
+  "mean_abs_miss_pct": 0.34,
+  "inside_range": 1,
+  "scored": [
+    {
+      "forecast_made_with_data_through": "2026-09",
+      "month": "2026-10",
+      "forecast_millions": 4230.0,
+      "actual_millions": 4244.5,
+      "miss_pct": -0.34,
+      "range_low": 4018.5,
+      "range_high": 4441.5,
+      "inside_range": true
+    }
+  ],
+  "problems_in_downloaded_table": []
+}

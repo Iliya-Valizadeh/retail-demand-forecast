@@ -32,3 +32,27 @@ def test_keras_model_returns_positive_forecast():
     pred = forecast.keras_net(s.iloc[:-6], 6)
     assert len(pred) == 6
     assert (pred > 0).all()
+
+
+def test_keras_lstm_returns_positive_forecast():
+    import pytest
+    pytest.importorskip("tensorflow")
+    s, _ = forecast.ingest("Canada")
+    pred = forecast.keras_lstm(s.iloc[:-6], 6)
+    assert len(pred) == 6
+    assert (pred > 0).all()
+
+
+def test_seasonal_index_averages_one():
+    s, _ = forecast.ingest("Canada")
+    idx = forecast.seasonal_index(s)
+    assert len(idx) == 12 and abs(idx.mean() - 1) < 1e-9
+    assert idx.idxmax() == 5  # May is the peak
+
+
+def test_range_coverage_counts_forecasts_inside_the_width():
+    import pandas as pd
+    b = pd.DataFrame({"origin": ["a", "a", "b", "b"], "step": [1, 2, 1, 2],
+                      "actual": [100.0] * 4, "pred": [101.0, 106.0, 99.0, 90.0]})
+    c = forecast.range_coverage(b, 0.05)
+    assert c["coverage"] == 0.5 and c["forecasts"] == 4

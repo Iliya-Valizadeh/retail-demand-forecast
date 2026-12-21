@@ -23,5 +23,5 @@ jobs:
       - run: docker run -d -p 8000:8000 --name api forecast-api
       - run: |
           for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
-          curl -sf "localhost:8000/forecast?months=3" | python3 -c "import json,sys; d=json.load(sys.stdin); assert len(d['forecast'])==3 and d['forecast'][0]['month']=='2026-10'; print(d['forecast'][0])"
+          curl -sf "localhost:8000/forecast?months=3" | python3 tests/check_running_api.py
           test "$(curl -s -o /dev/null -w '%{http_code}' 'localhost:8000/forecast?geo=Atlantis')" = "404"
