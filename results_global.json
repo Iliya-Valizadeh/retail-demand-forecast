@@ -1,0 +1,453 @@
+{
+  "backtest_origins_all": [
+    "2024-05",
+    "2026-04"
+  ],
+  "validation_origins_first_12": [
+    "2024-05",
+    "2025-04"
+  ],
+  "test_origins_last_12": [
+    "2025-05",
+    "2026-04"
+  ],
+  "test_set_evaluations": 1,
+  "global_model_params": {
+    "loss": "absolute_error",
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "max_iter": 150,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1.0,
+    "max_bins": 128,
+    "random_state": 0
+  },
+  "global_model_excludes_covid_targets": [
+    "2020-03",
+    "2021-06"
+  ],
+  "ensemble_weights_chosen_on_first_12": {
+    "Same month last year": 0.5,
+    "Holt-Winters smoothing": 0.35,
+    "Global gradient boosting": 0.0,
+    "BigQuery ML ARIMA_PLUS": 0.15
+  },
+  "ensemble_validation_mape_pct": 2.56,
+  "canada_444_full_24_origins": {
+    "Same month last year": {
+      "mape_pct": 2.82,
+      "ci95_pct": [
+        2.38,
+        3.3
+      ],
+      "diff_vs_naive_pp": 0.0,
+      "diff_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "dm_t_stat": 0.0,
+      "dm_p_value": 1.0,
+      "origins_beating_naive": 0,
+      "n_origins": 24,
+      "peak_season_mape_pct": 3.31
+    },
+    "Holt-Winters smoothing": {
+      "mape_pct": 2.96,
+      "ci95_pct": [
+        2.58,
+        3.34
+      ],
+      "diff_vs_naive_pp": 0.14,
+      "diff_ci95_pp": [
+        -0.48,
+        0.78
+      ],
+      "dm_t_stat": 0.43,
+      "dm_p_value": 0.6733,
+      "origins_beating_naive": 12,
+      "n_origins": 24,
+      "peak_season_mape_pct": 3.1
+    },
+    "Global gradient boosting": {
+      "mape_pct": 3.68,
+      "ci95_pct": [
+        3.17,
+        4.23
+      ],
+      "diff_vs_naive_pp": 0.86,
+      "diff_ci95_pp": [
+        0.14,
+        1.74
+      ],
+      "dm_t_stat": 2.1,
+      "dm_p_value": 0.0473,
+      "origins_beating_naive": 8,
+      "n_origins": 24,
+      "peak_season_mape_pct": 3.84
+    },
+    "BigQuery ML ARIMA_PLUS": {
+      "mape_pct": 3.16,
+      "ci95_pct": [
+        2.64,
+        3.74
+      ],
+      "diff_vs_naive_pp": 0.34,
+      "diff_ci95_pp": [
+        -0.41,
+        1.18
+      ],
+      "dm_t_stat": 0.77,
+      "dm_p_value": 0.4497,
+      "origins_beating_naive": 12,
+      "n_origins": 24,
+      "peak_season_mape_pct": 3.52
+    },
+    "Validation-chosen ensemble": {
+      "mape_pct": 2.41,
+      "ci95_pct": [
+        2.08,
+        2.68
+      ],
+      "diff_vs_naive_pp": -0.4,
+      "diff_ci95_pp": [
+        -0.85,
+        0.05
+      ],
+      "dm_t_stat": -1.73,
+      "dm_p_value": 0.0973,
+      "origins_beating_naive": 19,
+      "n_origins": 24,
+      "peak_season_mape_pct": 2.84
+    }
+  },
+  "canada_444_first_12_origins": {
+    "Same month last year": {
+      "mape_pct": 3.29,
+      "ci95_pct": [
+        2.98,
+        3.6
+      ],
+      "diff_vs_naive_pp": 0.0,
+      "diff_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "dm_t_stat": 0.0,
+      "dm_p_value": 1.0,
+      "origins_beating_naive": 0,
+      "n_origins": 12,
+      "peak_season_mape_pct": 3.98
+    },
+    "Holt-Winters smoothing": {
+      "mape_pct": 2.92,
+      "ci95_pct": [
+        2.68,
+        3.16
+      ],
+      "diff_vs_naive_pp": -0.37,
+      "diff_ci95_pp": [
+        -0.59,
+        -0.15
+      ],
+      "dm_t_stat": -2.37,
+      "dm_p_value": 0.0371,
+      "origins_beating_naive": 9,
+      "n_origins": 12,
+      "peak_season_mape_pct": 3.63
+    },
+    "Global gradient boosting": {
+      "mape_pct": 3.52,
+      "ci95_pct": [
+        2.99,
+        4.06
+      ],
+      "diff_vs_naive_pp": 0.23,
+      "diff_ci95_pp": [
+        -0.04,
+        0.51
+      ],
+      "dm_t_stat": 1.84,
+      "dm_p_value": 0.0925,
+      "origins_beating_naive": 6,
+      "n_origins": 12,
+      "peak_season_mape_pct": 4.28
+    },
+    "BigQuery ML ARIMA_PLUS": {
+      "mape_pct": 2.97,
+      "ci95_pct": [
+        2.83,
+        3.12
+      ],
+      "diff_vs_naive_pp": -0.32,
+      "diff_ci95_pp": [
+        -0.65,
+        0.01
+      ],
+      "dm_t_stat": -1.86,
+      "dm_p_value": 0.0903,
+      "origins_beating_naive": 10,
+      "n_origins": 12,
+      "peak_season_mape_pct": 2.96
+    },
+    "Validation-chosen ensemble": {
+      "mape_pct": 2.56,
+      "ci95_pct": [
+        2.34,
+        2.72
+      ],
+      "diff_vs_naive_pp": -0.74,
+      "diff_ci95_pp": [
+        -1.01,
+        -0.46
+      ],
+      "dm_t_stat": -4.92,
+      "dm_p_value": 0.0005,
+      "origins_beating_naive": 12,
+      "n_origins": 12,
+      "peak_season_mape_pct": 3.11
+    }
+  },
+  "canada_444_last_12_origins_held_out": {
+    "Same month last year": {
+      "mape_pct": 2.34,
+      "ci95_pct": [
+        2.15,
+        2.52
+      ],
+      "diff_vs_naive_pp": 0.0,
+      "diff_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "dm_t_stat": 0.0,
+      "dm_p_value": 1.0,
+      "origins_beating_naive": 0,
+      "n_origins": 12,
+      "peak_season_mape_pct": 2.65
+    },
+    "Holt-Winters smoothing": {
+      "mape_pct": 3.0,
+      "ci95_pct": [
+        2.52,
+        3.47
+      ],
+      "diff_vs_naive_pp": 0.66,
+      "diff_ci95_pp": [
+        0.34,
+        0.97
+      ],
+      "dm_t_stat": 1.81,
+      "dm_p_value": 0.0974,
+      "origins_beating_naive": 3,
+      "n_origins": 12,
+      "peak_season_mape_pct": 2.57
+    },
+    "Global gradient boosting": {
+      "mape_pct": 3.83,
+      "ci95_pct": [
+        2.98,
+        4.68
+      ],
+      "diff_vs_naive_pp": 1.49,
+      "diff_ci95_pp": [
+        0.59,
+        2.39
+      ],
+      "dm_t_stat": 3.45,
+      "dm_p_value": 0.0054,
+      "origins_beating_naive": 2,
+      "n_origins": 12,
+      "peak_season_mape_pct": 3.39
+    },
+    "BigQuery ML ARIMA_PLUS": {
+      "mape_pct": 3.34,
+      "ci95_pct": [
+        2.42,
+        4.26
+      ],
+      "diff_vs_naive_pp": 1.0,
+      "diff_ci95_pp": [
+        0.23,
+        1.77
+      ],
+      "dm_t_stat": 1.89,
+      "dm_p_value": 0.0851,
+      "origins_beating_naive": 2,
+      "n_origins": 12,
+      "peak_season_mape_pct": 4.07
+    },
+    "Validation-chosen ensemble": {
+      "mape_pct": 2.27,
+      "ci95_pct": [
+        1.81,
+        2.73
+      ],
+      "diff_vs_naive_pp": -0.07,
+      "diff_ci95_pp": [
+        -0.38,
+        0.24
+      ],
+      "dm_t_stat": -0.26,
+      "dm_p_value": 0.7964,
+      "origins_beating_naive": 7,
+      "n_origins": 12,
+      "peak_season_mape_pct": 2.56
+    }
+  },
+  "canada_444_global_range_coverage": {
+    "width_pct": 6.0,
+    "target": 0.8,
+    "forecasts": 144,
+    "coverage": 0.792,
+    "by_step": {
+      "1": 0.833,
+      "2": 0.792,
+      "3": 0.75,
+      "4": 0.833,
+      "5": 0.75,
+      "6": 0.792
+    },
+    "first_12_origins": 0.764,
+    "last_12_origins": 0.819
+  },
+  "all_series_full_24_origins": {
+    "Global gradient boosting": {
+      "series_count": 350,
+      "forecasts_total": 50400,
+      "mean_mape_pct": 5.67,
+      "baseline_mean_mape_pct": 7.01,
+      "median_mape_pct": 5.29,
+      "baseline_median_mape_pct": 6.27,
+      "series_beating_naive": 304,
+      "share_series_beating_naive_pct": 86.9,
+      "series_ci95_pct": [
+        5.38,
+        5.97
+      ],
+      "series_diff_ci95_pp": [
+        -1.49,
+        -1.18
+      ],
+      "origin_level": {
+        "mape_pct": 5.67,
+        "ci95_pct": [
+          5.39,
+          5.91
+        ],
+        "diff_vs_naive_pp": -1.33,
+        "diff_ci95_pp": [
+          -1.69,
+          -0.95
+        ],
+        "dm_t_stat": -6.98,
+        "dm_p_value": 0.0,
+        "origins_beating_naive": 24,
+        "n_origins": 24
+      }
+    },
+    "BigQuery ML ARIMA_PLUS": {
+      "series_count": 350,
+      "forecasts_total": 50400,
+      "mean_mape_pct": 6.0,
+      "baseline_mean_mape_pct": 7.01,
+      "median_mape_pct": 5.77,
+      "baseline_median_mape_pct": 6.27,
+      "series_beating_naive": 257,
+      "share_series_beating_naive_pct": 73.4,
+      "series_ci95_pct": [
+        5.69,
+        6.31
+      ],
+      "series_diff_ci95_pp": [
+        -1.25,
+        -0.78
+      ],
+      "origin_level": {
+        "mape_pct": 6.0,
+        "ci95_pct": [
+          5.65,
+          6.37
+        ],
+        "diff_vs_naive_pp": -1.01,
+        "diff_ci95_pp": [
+          -1.28,
+          -0.73
+        ],
+        "dm_t_stat": -7.55,
+        "dm_p_value": 0.0,
+        "origins_beating_naive": 22,
+        "n_origins": 24
+      }
+    }
+  },
+  "all_series_last_12_origins": {
+    "Global gradient boosting": {
+      "series_count": 350,
+      "forecasts_total": 25200,
+      "mean_mape_pct": 5.71,
+      "baseline_mean_mape_pct": 6.75,
+      "median_mape_pct": 5.06,
+      "baseline_median_mape_pct": 5.88,
+      "series_beating_naive": 233,
+      "share_series_beating_naive_pct": 66.6,
+      "series_ci95_pct": [
+        5.38,
+        6.05
+      ],
+      "series_diff_ci95_pp": [
+        -1.25,
+        -0.83
+      ],
+      "origin_level": {
+        "mape_pct": 5.71,
+        "ci95_pct": [
+          5.37,
+          6.05
+        ],
+        "diff_vs_naive_pp": -1.03,
+        "diff_ci95_pp": [
+          -1.39,
+          -0.68
+        ],
+        "dm_t_stat": -6.17,
+        "dm_p_value": 0.0001,
+        "origins_beating_naive": 12,
+        "n_origins": 12
+      }
+    },
+    "BigQuery ML ARIMA_PLUS": {
+      "series_count": 350,
+      "forecasts_total": 25200,
+      "mean_mape_pct": 5.78,
+      "baseline_mean_mape_pct": 6.75,
+      "median_mape_pct": 5.15,
+      "baseline_median_mape_pct": 5.88,
+      "series_beating_naive": 240,
+      "share_series_beating_naive_pct": 68.6,
+      "series_ci95_pct": [
+        5.44,
+        6.13
+      ],
+      "series_diff_ci95_pp": [
+        -1.27,
+        -0.67
+      ],
+      "origin_level": {
+        "mape_pct": 5.78,
+        "ci95_pct": [
+          5.37,
+          6.18
+        ],
+        "diff_vs_naive_pp": -0.97,
+        "diff_ci95_pp": [
+          -1.39,
+          -0.55
+        ],
+        "dm_t_stat": -4.7,
+        "dm_p_value": 0.0007,
+        "origins_beating_naive": 11,
+        "n_origins": 12
+      }
+    }
+  }
+}

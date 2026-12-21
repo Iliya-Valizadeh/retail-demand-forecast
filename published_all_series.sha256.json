@@ -1,0 +1,12 @@
+{
+  "note": "SHA-256 hashes of each frozen vintage in published_all_series.csv. Never edit old rows.",
+  "vintages": [
+    {
+      "published_on": "2026-12-21",
+      "data_through": "2026-10",
+      "series": 350,
+      "rows": 2100,
+      "sha256": "19456cf57180182a6de206452f8d62534ca88f559bde259538c46e9418011067"
+    }
+  ]
+}
