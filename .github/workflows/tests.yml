@@ -49,5 +49,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
       - run: npx -y @dataform/cli@3.3.0 compile gcp/dataform
