@@ -2,9 +2,9 @@
 
 Every number in the README comes from `results.json`, `results_hierarchy.json` or `live_check.json`. `python forecast.py` writes the first from
 `raw_statcan_20100056.csv`, `python hierarchy.py` the second, and `python live_check.py` the third (it downloads the newest table). The Keras rows need `tensorflow` installed, otherwise that model is
-skipped and its rows are missing.
+skipped and its rows are missing. A source with no file name is a key in `results.json`.
 
-| Claim | Value | Source key in `results.json` | Command |
+| Claim | Value | Source | Command |
 |---|---|---|---|
 | Months in the data, none missing, none set aside | 118; 0; 0 | `checks.rows`, `checks.missing_months`, `checks.bad_rows_set_aside` | `python forecast.py` |
 | First and last month | 2017-01; 2026-10 | `checks.first`, `checks.last` | `python forecast.py` |
