@@ -1,0 +1,150 @@
+{
+  "bottom_series": [
+    "Prince Edward Island",
+    "Nova Scotia",
+    "New Brunswick",
+    "Quebec",
+    "Ontario",
+    "Manitoba",
+    "Alberta",
+    "British Columbia",
+    "Rest of Canada"
+  ],
+  "forecasts_per_series": 144,
+  "mape_pct": {
+    "Gradient boosting": {
+      "base": {
+        "Canada": 4.2,
+        "Ontario": 4.9,
+        "average_over_all_series": 7.8
+      },
+      "bottom-up": {
+        "Canada": 4.4,
+        "Ontario": 4.9,
+        "average_over_all_series": 7.8
+      },
+      "optimal combination": {
+        "Canada": 4.2,
+        "Ontario": 4.9,
+        "average_over_all_series": 11.4
+      }
+    },
+    "Holt-Winters smoothing": {
+      "base": {
+        "Canada": 3.0,
+        "Ontario": 4.9,
+        "average_over_all_series": 5.5
+      },
+      "bottom-up": {
+        "Canada": 3.0,
+        "Ontario": 4.9,
+        "average_over_all_series": 5.5
+      },
+      "optimal combination": {
+        "Canada": 3.0,
+        "Ontario": 4.9,
+        "average_over_all_series": 5.7
+      }
+    },
+    "Same month last year": {
+      "base": {
+        "Canada": 2.8,
+        "Ontario": 4.6,
+        "average_over_all_series": 5.7
+      },
+      "bottom-up": {
+        "Canada": 2.8,
+        "Ontario": 4.6,
+        "average_over_all_series": 5.7
+      },
+      "optimal combination": {
+        "Canada": 2.8,
+        "Ontario": 4.6,
+        "average_over_all_series": 5.7
+      }
+    }
+  },
+  "forecast_millions_same_month_last_year": {
+    "first_month": "2026-10",
+    "Canada": [
+      4230,
+      3864,
+      2975,
+      2795,
+      2590,
+      3146
+    ],
+    "Prince Edward Island": [
+      35,
+      30,
+      21,
+      23,
+      19,
+      24
+    ],
+    "Nova Scotia": [
+      151,
+      137,
+      112,
+      113,
+      93,
+      119
+    ],
+    "New Brunswick": [
+      125,
+      118,
+      88,
+      76,
+      68,
+      78
+    ],
+    "Quebec": [
+      1047,
+      928,
+      640,
+      613,
+      590,
+      666
+    ],
+    "Ontario": [
+      1401,
+      1354,
+      1046,
+      917,
+      812,
+      1048
+    ],
+    "Manitoba": [
+      160,
+      133,
+      116,
+      119,
+      110,
+      143
+    ],
+    "Alberta": [
+      523,
+      467,
+      370,
+      339,
+      331,
+      387
+    ],
+    "British Columbia": [
+      528,
+      463,
+      411,
+      427,
+      402,
+      486
+    ],
+    "Rest of Canada": [
+      260,
+      234,
+      170,
+      167,
+      164,
+      195
+    ]
+  }
+}

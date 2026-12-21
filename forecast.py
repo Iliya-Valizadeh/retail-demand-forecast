@@ -6,6 +6,7 @@ supplies dealers, unadjusted, Canada and Ontario.
 Run: python forecast.py
 """
 import argparse
+import importlib.util
 import json
 import warnings
 from pathlib import Path
@@ -117,13 +118,62 @@ def keras_net(train, h):
     return np.array(out)
 
 
+def seasonal_index(train):
+    """Average ratio of each calendar month to a centred 12 month average (mean 1)."""
+    v = train.values
+    ma = pd.Series(v).rolling(12).mean().rolling(2).mean().shift(-6)  # centred 2x12 average
+    ratio = pd.Series(v / ma.values, index=train.index).dropna()
+    idx = ratio.groupby(ratio.index.month).mean()
+    return (idx / idx.mean()).reindex(range(1, 13)).fillna(1.0)
+
+
+LSTM_WINDOW = 12
+
+
+def keras_lstm(train, h):
+    """Small LSTM on the last 12 seasonally scaled months.
+
+    Each month is divided by its seasonal index. A window of 12 such values is divided by
+    its own mean, and the network predicts the next value on that scale. The settings
+    (16 units, 60 epochs, seed 0) were fixed before the backtest was run and not tuned.
+    """
+    import os
+    os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+    import tensorflow as tf
+
+    tf.keras.utils.set_random_seed(0)
+    seas = seasonal_index(train)
+    d = np.array([v / seas[p.month] for p, v in train.items()], dtype="float64")
+    X, t = [], []
+    for i in range(LSTM_WINDOW, len(d)):
+        w = d[i - LSTM_WINDOW:i]
+        X.append(w / w.mean())
+        t.append(d[i] / w.mean())
+    X = np.array(X, dtype="float32")[:, :, None]
+    t = np.array(t, dtype="float32")
+    net = tf.keras.Sequential([
+        tf.keras.layers.Input(shape=(LSTM_WINDOW, 1)),
+        tf.keras.layers.LSTM(16),
+        tf.keras.layers.Dense(1),
+    ])
+    net.compile(optimizer=tf.keras.optimizers.Adam(0.01), loss="mse")
+    net.fit(X, t, epochs=60, batch_size=16, verbose=0)
+    hist, out = list(d), []
+    for i in range(h):
+        w = np.array(hist[-LSTM_WINDOW:])
+        r = float(net.predict((w / w.mean())[None, :, None].astype("float32"), verbose=0)[0, 0])
+        nxt = r * w.mean()
+        hist.append(nxt)
+        month = (train.index[-1] + i + 1).month
+        out.append(nxt * seas[month])
+    return np.array(out)
+
+
 MODELS = {"Same month last year": seasonal_naive, "Holt-Winters smoothing": ets,
           "Gradient boosting": boosted}
-try:
-    import tensorflow  # noqa: F401
+if importlib.util.find_spec("tensorflow") is not None:
     MODELS["Keras neural network"] = keras_net
-except ImportError:
-    pass
+    MODELS["Keras LSTM"] = keras_lstm
 
 
 def backtest(s):
@@ -145,6 +195,22 @@ def backtest(s):
     return b
 
 
+def range_coverage(b, width):
+    """Share of backtest forecasts whose actual value fell inside forecast +/- width.
+
+    `b` is the backtest for one model. The target is 0.80. Also split by horizon step and
+    by early against late starting points, to see whether one part of the test drives it.
+    """
+    inside = (b.pred - b.actual).abs() / b.actual <= width + 1e-12
+    origins = sorted(b.origin.unique())
+    late = b.origin.isin(origins[len(origins) // 2:])
+    return {"width_pct": round(width * 100, 1), "target": 0.8, "forecasts": int(len(b)),
+            "coverage": round(float(inside.mean()), 3),
+            "by_step": {int(k): round(float(v), 3) for k, v in inside.groupby(b.step).mean().items()},
+            "first_12_origins": round(float(inside[~late].mean()), 3),
+            "last_12_origins": round(float(inside[late].mean()), 3)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--geo", default="Canada")
@@ -159,6 +225,7 @@ def main():
     fidx = [s.index[-1] + i + 1 for i in range(HORIZON)]
     fc = {str(p): round(float(v), 0) for p, v in zip(fidx, final)}
     err80 = float(b[b.model == best].ape.quantile(0.8))  # 8 in 10 months land within this
+    cov = range_coverage(b[b.model == best], round(err80 * 100, 1) / 100)
 
     # plain facts for the write-up
     year = s[s.index.year.isin([2023, 2024, 2025])]
@@ -174,7 +241,7 @@ def main():
     if a.geo == "Canada":
         on, _ = ingest("Ontario", a.code)
         facts["ontario_share_pct"] = round(float(on.iloc[-12:].sum() / s.iloc[-12:].sum() * 100), 1)
-    out = {"checks": checks, "within_pct_8_in_10_months": round(err80 * 100, 1), "backtest_mape_pct": summary,
+    out = {"checks": checks, "within_pct_8_in_10_months": round(err80 * 100, 1), "range_coverage": cov, "backtest_mape_pct": summary,
            "backtest_peak_season_mape_pct": peak, "best_model": best,
            "forecast_millions": fc, "facts": facts,
            "backtest_forecasts": int(b.groupby("model").size().iloc[0])}

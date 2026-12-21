@@ -4,6 +4,16 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 
 ![Yearly shape](chart_yearly_shape.png)
 
+## Live check: did the forecast hold?
+
+I published the forecast below on 17 December 2026, when the data ended in September. Statistics Canada has since released October 2026, so one of the six months can be scored. No refit was done, so this is a true out of sample test. The forecast was $4,230 million. The published figure is $4,244.5 million, a miss of 0.3%, and it is inside the stated range. One month is a small test and proves little. The other five are scored automatically when they appear (see "Monthly refresh" below).
+
+<!-- live-check:start -->
+| Month | Forecast | Published | Miss | Inside range |
+|---|---|---|---|---|
+| 2026-10 | $4,230 million | $4,244.5 million | -0.3% | yes (4,018 to 4,442) |
+<!-- live-check:end -->
+
 ## The short answer
 
 - Spring is the business. April to July brings 40% of the year's sales. May alone brings 11.4%.
@@ -24,7 +34,7 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 | Feb 2027 | $2.6 billion | 2.5 to 2.7 |
 | Mar 2027 | $3.1 billion | 3.0 to 3.3 |
 
-In past tests the average miss was 2.8% (mean absolute percentage error). 8 out of 10 months landed within 5%, and the range column uses that 5%, which is the 80th percentile of the test errors. That 5% is measured on the same backtest the 8 out of 10 comes from, over 144 forecasts from 24 overlapping starting points, so it is not a fresh test. The data ends in September 2026, which is the latest month Statistics Canada has published.
+In past tests the average miss was 2.8% (mean absolute percentage error). The range column is the forecast plus or minus 5%, which is the 80th percentile of the test errors rounded to a tenth. In that same test 76% of the actual months (110 of 144) landed inside it, a little under the 80% aimed for. The 5% is measured on the same backtest, over 144 forecasts from 24 overlapping starting points, so it is not a fresh test. I left the range at 5% because 76% is close to 80% and the number is easy to state. The data ends in September 2026, which is the latest month Statistics Canada has published.
 
 ## Use it as an API
 
@@ -51,6 +61,24 @@ docker run -p 8000:8000 forecast-api
 
 CI builds the image on every push, starts it, and calls it to check the first forecast month and the 404 for an unknown province.
 
+## Provinces that add up to Canada
+
+I forecast eight provinces plus "Rest of Canada" (Canada minus those eight: Newfoundland and Labrador, Saskatchewan and the territories, where Statistics Canada hides some months). Then I made the parts add up to Canada two ways: bottom-up (add the nine forecasts) and an optimal combination (a least squares fix applied to all ten forecasts). Average miss over the same 144 test forecasts per series:
+
+| Base method | Approach | Canada | Ontario |
+|---|---|---|---|
+| Same month last year | as forecast, bottom-up, or optimal | 2.8% | 4.6% |
+| Holt-Winters | as forecast, bottom-up, or optimal | 3.0% | 4.9% |
+| Gradient boosting | as forecast | 4.2% | 4.9% |
+| Gradient boosting | bottom-up | 4.4% | 4.9% |
+| Gradient boosting | optimal | 4.2% | 4.9% |
+
+Making the parts add up changed almost nothing. The simple method already adds up, because last year's provinces sum to last year's Canada. Ontario is harder than Canada for every method. The province forecasts are in `results_hierarchy.json`.
+
+## Monthly refresh
+
+A GitHub Actions workflow (`refresh.yml`) runs on the 25th of each month. It downloads the table from the Statistics Canada web data service, checks it, refits, scores the published forecast against any new month, and opens a pull request with the new numbers. The checks reject the table, and no pull request opens, if a column is missing, a month is repeated or missing, a value is empty, zero or negative, a month moves by more than minus 60% or plus 150%, or an old month was revised by more than 5%. Each refit adds a new frozen forecast to `published_forecasts.json`, and old ones are never edited. `python live_check.py` runs the check by hand.
+
 ## What I would do next
 
 With a team's own sales I would forecast by store and department, then add weather and promotions. Industry totals hide most of what matters at that level.
@@ -62,10 +90,10 @@ This is industry data for all home improvement stores in Canada. It is not Home 
 ## How it was built
 
 1. The ingestion step reads the table and checks it. There are 117 months, none missing, and no bad rows. Anything bad would be set aside and counted.
-2. I compared four methods: "same month last year", Holt-Winters smoothing, gradient boosting, and a small Keras neural network (one hidden layer of 8 units). Each one was tested on 144 forecasts made from 24 different starting points, using only data available at the time.
-3. The simple method had the smallest error. It missed by 2.8% on average, 0.2 points less than Holt-Winters (3.0%), 1.4 less than gradient boosting (4.2%) and 2.0 less than the Keras network (4.8%). Nine years of monthly data is not enough for the learned models to find more than the yearly pattern, so I kept the simple one. The two learned models did worst, most likely because they have about 100 monthly points to learn from and the 2020 to 2021 swings broke the pattern. In the peak season (spring) the Keras network missed by 5.1%, a little better than gradient boosting at 5.3%, and still behind the simple method at 3.3%.
+2. I compared five methods: "same month last year", Holt-Winters smoothing, gradient boosting, a small Keras neural network (one hidden layer of 8 units) and a Keras LSTM (16 units, on the last 12 months scaled by their seasonal index). The LSTM settings were fixed before the test and not tuned. Each one was tested on 144 forecasts made from 24 different starting points, using only data available at the time.
+3. The simple method had the smallest error. It missed by 2.8% on average, 0.2 points less than Holt-Winters (3.0%), 0.4 less than the Keras LSTM (3.2%), 1.4 less than gradient boosting (4.2%) and 2.0 less than the Keras network (4.8%). Nine years of monthly data is not enough for the learned models to find more than the yearly pattern, so I kept the simple one. The two learned models did worst, most likely because they have about 100 monthly points to learn from and the 2020 to 2021 swings broke the pattern. In the peak season (spring) the Keras network missed by 5.1%, a little better than gradient boosting at 5.3%, and still behind the simple method at 3.3%. The LSTM did best in that season, at 2.9%, but that is one season in 24 overlapping tests, so I would not read much into it.
 
-The code is one short script with four tests. The Keras model needs `tensorflow` and is skipped if it is not installed. It also runs on other provinces and industries, for example `--geo Ontario --code 445` for grocery stores.
+The Keras models need `tensorflow` and are skipped if it is not installed. The script also runs on other provinces and industries, for example `--geo Ontario --code 445` for grocery stores.
 
 Every number above is listed with its source in [CLAIMS.md](CLAIMS.md).
 

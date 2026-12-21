@@ -1,0 +1,19 @@
+{
+  "note": "Each entry is a forecast frozen when it was published. Never edit an old entry.",
+  "forecasts": [
+    {
+      "published": "2026-12-17",
+      "data_through": "2026-09",
+      "method": "Same month last year",
+      "range_pct": 5.0,
+      "forecast_millions": {
+        "2026-10": 4230.0,
+        "2026-11": 3864.0,
+        "2026-12-17": 2975.0,
+        "2027-01": 2795.0,
+        "2027-02": 2590.0,
+        "2027-03": 3146.0
+      }
+    }
+  ]
+}
