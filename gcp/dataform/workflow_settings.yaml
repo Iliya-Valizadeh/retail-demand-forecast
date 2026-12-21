@@ -1,0 +1,5 @@
+defaultProject: your-gcp-project
+defaultLocation: US
+defaultDataset: retail
+defaultAssertionDataset: retail_assertions
+dataformCoreVersion: 3.3.0

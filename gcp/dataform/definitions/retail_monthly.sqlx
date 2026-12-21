@@ -1,0 +1,25 @@
+config {
+  type: "table",
+  schema: "retail",
+  description: "Monthly retail sales by province and store type, in millions of dollars. Same filter as gcp/sql/retail_monthly.sql.",
+  bigquery: {
+    clusterBy: ["naics_code", "geo"]
+  },
+  assertions: {
+    uniqueKey: ["ref_month", "geo", "naics_code"],
+    nonNull: ["ref_month", "geo", "naics_code", "sales_millions"],
+    rowConditions: ["sales_millions > 0"]
+  }
+}
+
+SELECT
+  ref_month,
+  geo,
+  REGEXP_EXTRACT(naics, r'\[([0-9A-Z-]+)\]$') AS naics_code,
+  naics AS store_type,
+  value_thousands / 1000 AS sales_millions,
+  status
+FROM ${ref("statcan_20100056")}
+WHERE adjustment = 'Unadjusted'
+  AND sales_type = 'Total retail sales'
+  AND value_thousands > 0

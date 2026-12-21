@@ -26,8 +26,8 @@ HORIZON = 6
 N_ORIGINS = 24  # forecast origins from Oct 2024 to Sep 2026 minus horizon
 
 
-def ingest(geo, code="444"):
-    d = pd.read_csv(HERE / "raw_statcan_20100056.csv", encoding="utf-8-sig")
+def ingest(geo, code="444", path=None):
+    d = pd.read_csv(path or HERE / "raw_statcan_20100056.csv", encoding="utf-8-sig")
     naics = "North American Industry Classification System (NAICS)"
     d = d[(d.GEO == geo) & d[naics].str.contains(f"[{code}]", regex=False) & (d.Adjustments == "Unadjusted")]
     bad = d[d.VALUE.isna() | (d.VALUE <= 0)]
@@ -176,7 +176,7 @@ if importlib.util.find_spec("tensorflow") is not None:
     MODELS["Keras LSTM"] = keras_lstm
 
 
-def backtest(s):
+def backtest(s, models=None):
     last = len(s)
     rows = []
     for k in range(N_ORIGINS):
@@ -184,7 +184,7 @@ def backtest(s):
         train, test = s.iloc[:cut], s.iloc[cut:cut + HORIZON]
         if len(test) < HORIZON:
             continue
-        for name, f in MODELS.items():
+        for name, f in (models or MODELS).items():
             pred = f(train, HORIZON)
             for j, (p, a) in enumerate(test.items()):
                 rows.append({"model": name, "origin": str(train.index[-1]),

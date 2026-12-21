@@ -25,3 +25,29 @@ jobs:
           for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
           curl -sf "localhost:8000/forecast?months=3" | python3 tests/check_running_api.py
           test "$(curl -s -o /dev/null -w '%{http_code}' 'localhost:8000/forecast?geo=Atlantis')" = "404"
+
+  airflow:
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_HOME: /tmp/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/gcp/dags
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: >
+          pip install "apache-airflow==3.4.1" pandas numpy statsmodels scikit-learn matplotlib pytest
+          --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.11.txt
+      - run: airflow db migrate
+      - run: python -m pytest -q tests/test_dag.py
+
+  dataform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npx -y @dataform/cli@3.3.0 compile gcp/dataform
