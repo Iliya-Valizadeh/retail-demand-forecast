@@ -1,0 +1,12 @@
+{
+  "latest_month_published": "2026-10",
+  "series_published": 350,
+  "vintages_published": 1,
+  "forecasts_published": 2100,
+  "forecasts_scored": 0,
+  "average_miss_pct": null,
+  "baseline_average_miss_pct": null,
+  "share_beating_baseline": null,
+  "share_inside_range": null,
+  "skipped_published_after_release": 0
+}

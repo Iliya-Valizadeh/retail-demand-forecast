@@ -15,6 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 import live_check
+import publish_all_series
+import score_all_series
 import statcan
 
 HERE = Path(__file__).parent
@@ -74,6 +76,8 @@ def main():
     # score first, with the table in hand, so the result does not depend on refit success
     lc = live_check.build(table)
     (HERE / "live_check.json").write_text(json.dumps(lc, indent=2))
+    ls = score_all_series.build(table)
+    (HERE / "live_scores.json").write_text(json.dumps(ls, indent=2) + "\n", encoding="utf-8")
     rewrite_readme(lc)
     if new_last <= old_last:
         print(f"No new month. Newest is {new_last}. Live check refreshed.")
@@ -83,8 +87,11 @@ def main():
         subprocess.run([sys.executable, str(HERE / script)], check=True, cwd=HERE,
                        stdout=subprocess.DEVNULL)
     add_vintage(json.loads((HERE / "results.json").read_text()))
+    publish_all_series.publish(raw_csv=RAW)
+    ls = score_all_series.build(table)
+    (HERE / "live_scores.json").write_text(json.dumps(ls, indent=2) + "\n", encoding="utf-8")
     print(f"Refreshed through {new_last}. Months scored: {lc['months_scored']}, "
-          f"inside range: {lc['inside_range']}.")
+          f"inside range: {lc['inside_range']}. All-series scored: {ls['forecasts_scored']}.")
 
 
 if __name__ == "__main__":

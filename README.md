@@ -2,6 +2,15 @@
 
 By Iliya Valizadeh. Built in December 2026 using public data from Statistics Canada.
 
+**I publish sales forecasts before the official numbers come out, then score them in public.**
+
+| Public record | Status |
+|---|---|
+| Home improvement stores, October 2026 | Published December 17. Statistics Canada released the real figure on December 18. I missed by 0.3%. |
+| 350 store sales series, November 2026 to April 2027 | 2,100 forecasts published December 21. None scored yet. |
+
+The commit history shows when each forecast went up. Each batch of the 350 series also has a stored fingerprint, and a test fails if one old row changes. New months are scored by a monthly job. One scored month proves little, so the point of this page is the record that builds from here.
+
 ![Yearly shape](chart_yearly_shape.png)
 
 ## Live check: did the forecast hold?
@@ -79,9 +88,38 @@ I forecast eight provinces plus "Rest of Canada" (Canada minus those eight: Newf
 
 Making the parts add up changed little, and bottom-up made gradient boosting worse for Canada (4.2% against 3.5%). The simple method already adds up, because last year's provinces sum to last year's Canada. Ontario is harder than Canada for every method. The province forecasts are in `results_hierarchy.json`.
 
+## One model for 350 sales series
+
+The simple rule is hard to beat for home improvement stores. So I asked a bigger question: does it hold for every kind of store in every province? The Statistics Canada table has 350 series with no missing months. I tested two models on all of them, from the same 24 starting points, for 50,400 forecasts each.
+
+- One shared model (`global_model.py`) is a single gradient boosting model that learns from every store type and place together.
+- BigQuery ML (`gcp/bq_arima.py`) is Google's ARIMA_PLUS, trained in SQL on all 350 series at once.
+
+| Method | Average miss, all 24 starting points | Average miss, latest 12 | Series where it beat the simple rule |
+|---|---|---|---|
+| Same month last year | 7.01% | 6.75% | |
+| BigQuery ML ARIMA_PLUS | 6.00% | 5.78% | 257 of 350 |
+| One shared model | 5.67% | 5.71% | 304 of 350 |
+
+The shared model cut the average miss by 1.33 points (95% interval 0.95 to 1.69). It was ahead at all 24 starting points. I published its forecasts for all 350 series in [`published_all_series.csv`](published_all_series.csv), next to the simple rule, so both get scored on the same months. The 350 series overlap, because Canada is the sum of its provinces, so they are not 350 separate wins.
+
+It did not help home improvement stores, the one series this page is about. For Canada the simple rule still stands:
+
+| Method, Canada home improvement | Average miss, all 24 | Average miss, latest 12 |
+|---|---|---|
+| Same month last year | 2.82% | 2.34% |
+| Holt-Winters | 2.96% | 3.00% |
+| BigQuery ML ARIMA_PLUS | 3.16% | 3.34% |
+| One shared model | 3.68% | 3.83% |
+| Blend of the simple rule, Holt-Winters and ARIMA_PLUS | 2.41% | 2.27% |
+
+The blend looks best, but I picked its weights on the first 12 starting points. On the latest 12, which it had not seen, it was only 0.07 points better, and the 95% interval (0.38 better to 0.24 worse) includes no gain at all. So the home improvement forecast above still uses the simple rule. Home improvement sales have been flat while most store types grew, which is why a model that learns from all stores guesses too high here.
+
+I chose the shared model's settings on 12 earlier starting points, December 2022 to November 2023, before the 24 used here. It missed by 6.71% there, against 8.17% for the simple rule. Tree depth and the type of error barely mattered. Leaving out the 2020 to 2021 shock months did help (6.71% against 7.00%). `python tune_global.py` reruns that check and `python global_model.py` reruns the main test.
+
 ## Monthly refresh
 
-A GitHub Actions workflow (`refresh.yml`) runs on the 25th of each month. It downloads the table from the Statistics Canada web data service, checks it, refits, scores the published forecast against any new month, and opens a pull request with the new numbers. The checks reject the table, and no pull request opens, if a column is missing, a month is repeated or missing, a value is empty, zero or negative, a month moves by more than minus 60% or plus 150%, or an old month was revised by more than 5%. Each refit adds a new frozen forecast to `published_forecasts.json`, and old ones are never edited. `python live_check.py` runs the check by hand.
+A GitHub Actions workflow (`refresh.yml`) runs on the 25th of each month. It downloads the table from the Statistics Canada web data service, checks it, refits, scores the published Canada forecast (`live_check.py`) and the 350-series record (`score_all_series.py`), appends the next six-month vintage to `published_forecasts.json` and `published_all_series.csv`, and opens a pull request with the new numbers. Old rows are never edited, and a test checks the SHA-256 hashes of every published vintage. The checks reject the table, and no pull request opens, if a column is missing, a month is repeated or missing, a value is empty, zero or negative, a month moves by more than minus 60% or plus 150%, or an old month was revised by more than 5%. `python live_check.py` and `python score_all_series.py` run the checks by hand.
 
 ## Run it on Google Cloud: BigQuery, Dataform and Airflow
 

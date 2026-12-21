@@ -35,11 +35,18 @@ jobs:
           python - > body.md <<'PY'
           import json
           lc = json.load(open("live_check.json"))
+          ls = json.load(open("live_scores.json"))
           print("Newest month published:", lc["latest_month_published"])
           print("Months scored against published forecasts:", lc["months_scored"])
           print("Inside the stated range:", lc["inside_range"])
           for r in lc["scored"]:
               print(f"- {r['month']}: forecast {r['forecast_millions']}, published {r['actual_millions']}, miss {r['miss_pct']:+.2f}%")
+          print()
+          print("All-series record:", ls["forecasts_published"], "forecasts across", ls["series_published"], "series")
+          print("All-series forecasts scored:", ls["forecasts_scored"])
+          if ls["forecasts_scored"]:
+              print(f"- Average miss: {ls['average_miss_pct']:.2f}% vs baseline {ls['baseline_average_miss_pct']:.2f}%")
+              print(f"- Share beating baseline: {ls['share_beating_baseline']:.1%}, inside range: {ls['share_inside_range']:.1%}")
           PY
           {
             cat body.md

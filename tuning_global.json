@@ -1,0 +1,15 @@
+{
+  "starting_points": [
+    "2022-12",
+    "2023-11"
+  ],
+  "count": 12,
+  "average_miss_pct": {
+    "chosen settings": 6.71,
+    "same month last year": 8.17,
+    "squared error loss": 6.74,
+    "depth 4": 6.7,
+    "depth 5": 6.71,
+    "keep the 2020 to 2021 shock months": 7.0
+  }
+}

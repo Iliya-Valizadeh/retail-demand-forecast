@@ -13,3 +13,9 @@
 - The Google Cloud DAG has not run on Cloud Composer. I did not pay for a Composer environment. CI runs the DAG under Airflow 3.4.1 in dry-run mode, where the BigQuery steps write local files instead. The live BigQuery run on 21 December was by hand, once, with the same functions the DAG calls.
 - The cloud forecast step leaves out the two Keras models. They never had the smallest average miss in the full backtest, and they add about 9 minutes to each run. If a Keras model ever wins in `results.json`, this choice has to change.
 - This is industry data, not Home Depot data. I do not know Home Depot's numbers.
+- The shared model and BigQuery ML ARIMA_PLUS both did worse than "same month last year" on Canada home improvement sales (3.68% and 3.16% against 2.82%). Sales there have been flat while most store types grew, so both models guess too high.
+- The blend looks better on that series (2.41%), but half of the 24 starting points were used to pick its weights. On the 12 it had not seen, the gain is 0.07 points and the interval includes zero. I don't use it.
+- The 350 series overlap. Canada is the sum of its provinces, and total retail is the sum of its store types. The interval on the 1.33 point gain comes from resampling the 24 starting points, not the 350 series, and those starting points overlap too.
+- I kept only the 350 series with no missing months, so the result says nothing about small provinces and store types where Statistics Canada hides some months.
+- Tests use today's version of the table. Statistics Canada revises old months, so the numbers available at each starting point were slightly different.
+- The record of 2,100 forecasts has none scored yet. Its ranges come from the 80th percentile of the same test errors, not from a separate check.
