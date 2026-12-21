@@ -1,0 +1,66 @@
+{
+  "project": "my Google Cloud trial project (ID left out)",
+  "raw_rows": 82386,
+  "mart_rows": 66096,
+  "parity": {
+    "Canada": {
+      "months_bq": 118,
+      "months_pandas": 118,
+      "months_missing_either_side": 0,
+      "max_abs_diff_millions": 0.0
+    },
+    "Ontario": {
+      "months_bq": 118,
+      "months_pandas": 118,
+      "months_missing_either_side": 0,
+      "max_abs_diff_millions": 0.0
+    },
+    "Quebec": {
+      "months_bq": 118,
+      "months_pandas": 118,
+      "months_missing_either_side": 0,
+      "max_abs_diff_millions": 0.0
+    },
+    "British Columbia": {
+      "months_bq": 118,
+      "months_pandas": 118,
+      "months_missing_either_side": 0,
+      "max_abs_diff_millions": 0.0
+    },
+    "Alberta": {
+      "months_bq": 118,
+      "months_pandas": 118,
+      "months_missing_either_side": 0,
+      "max_abs_diff_millions": 0.0
+    }
+  },
+  "forecast": {
+    "model": "Same month last year",
+    "avg_miss_pct": 2.8,
+    "range_pct": 5.0,
+    "last_actual": "2026-10",
+    "forecast": {
+      "2026-11": 3864.4,
+      "2026-12": 2975.5,
+      "2027-01": 2794.6,
+      "2027-02": 2589.7,
+      "2027-03": 3146.1,
+      "2027-04": 3874.0
+    }
+  },
+  "run_on": "2026-12-21",
+  "checks_in_bigquery": {
+    "duplicate_keys": 0,
+    "rows_with_empty_code_or_sales_not_above_zero": 0,
+    "store_types": 30
+  },
+  "dataform_run": {
+    "table": "retail.retail_monthly",
+    "assertions_passed": [
+      "uniqueKey (ref_month, geo, naics_code)",
+      "rowConditions (sales_millions > 0, keys not null)"
+    ],
+    "bytes_billed_mib": 10,
+    "parity_rechecked_after_dataform": true
+  }
+}

@@ -87,6 +87,8 @@ A GitHub Actions workflow (`refresh.yml`) runs on the 25th of each month. It dow
 
 The same pipeline also runs on Google Cloud, in [`gcp/`](gcp/). `gcp/bq_pipeline.py` loads the Statistics Canada table into BigQuery (82,386 rows), builds a monthly sales table with SQL (66,096 rows, 30 store types), checks that this table gives the same home improvement series as the pandas code, and writes the next six months to a `forecasts` table. The Airflow DAG in `gcp/dags/` runs those five steps in order on the 22nd of each month, and stops before anything changes if the new table fails a check. The same SQL is also a Dataform table in `gcp/dataform/`, with checks for one row per month, place and store type, no empty keys, and no zero or negative sales.
 
+On 21 December 2026 I ran it on BigQuery in my own Google Cloud project. BigQuery returned the same home improvement series as pandas for Canada, Ontario, Quebec, British Columbia and Alberta in all 118 months, with a largest difference of $0. Dataform then rebuilt the table in BigQuery, both of its checks passed, and the series still matched. The Dataform run billed 10 MiB. The results are in [`gcp/reports/bigquery_run.json`](gcp/reports/bigquery_run.json).
+
 In CI, Airflow 3.4.1 runs the whole DAG in dry-run mode, where the BigQuery steps write local files, and Dataform compiles the SQL. A test fails if the SQL file and the Dataform file stop matching.
 
 ```bash
