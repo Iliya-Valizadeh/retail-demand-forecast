@@ -83,6 +83,17 @@ Making the parts add up changed little, and bottom-up made gradient boosting wor
 
 A GitHub Actions workflow (`refresh.yml`) runs on the 25th of each month. It downloads the table from the Statistics Canada web data service, checks it, refits, scores the published forecast against any new month, and opens a pull request with the new numbers. The checks reject the table, and no pull request opens, if a column is missing, a month is repeated or missing, a value is empty, zero or negative, a month moves by more than minus 60% or plus 150%, or an old month was revised by more than 5%. Each refit adds a new frozen forecast to `published_forecasts.json`, and old ones are never edited. `python live_check.py` runs the check by hand.
 
+## Run it on Google Cloud: BigQuery, Dataform and Airflow
+
+The same pipeline also runs on Google Cloud, in [`gcp/`](gcp/). `gcp/bq_pipeline.py` loads the Statistics Canada table into BigQuery (82,386 rows), builds a monthly sales table with SQL (66,096 rows, 30 store types), checks that this table gives the same home improvement series as the pandas code, and writes the next six months to a `forecasts` table. The Airflow DAG in `gcp/dags/` runs those five steps in order on the 22nd of each month, and stops before anything changes if the new table fails a check. The same SQL is also a Dataform table in `gcp/dataform/`, with checks for one row per month, place and store type, no empty keys, and no zero or negative sales.
+
+In CI, Airflow 3.4.1 runs the whole DAG in dry-run mode, where the BigQuery steps write local files, and Dataform compiles the SQL. A test fails if the SQL file and the Dataform file stop matching.
+
+```bash
+python gcp/bq_pipeline.py --dry-run                # no Google account needed
+python gcp/bq_pipeline.py --project YOUR_PROJECT   # writes to BigQuery dataset "retail"
+```
+
 ## What I would do next
 
 With a team's own sales I would forecast by store and department, then add weather and promotions. Industry totals hide most of what matters at that level.

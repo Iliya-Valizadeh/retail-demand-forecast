@@ -1,0 +1,6 @@
+config {
+  type: "declaration",
+  schema: "retail",
+  name: "statcan_20100056",
+  description: "StatCan table 20-10-0056, monthly retail sales. Loaded by gcp/bq_pipeline.py."
+}
