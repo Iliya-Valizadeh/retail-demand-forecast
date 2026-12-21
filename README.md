@@ -6,7 +6,7 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 
 | Public record | Status |
 |---|---|
-| Home improvement stores, October 2026 | Published December 17. Statistics Canada released the real figure on December 18. I missed by 0.3%. |
+| Home improvement stores, October 2026 | Published December 17. Statistics Canada released the real figure on December 18. It came within 0.3%. |
 | 350 store sales series, November 2026 to April 2027 | 2,100 forecasts published December 21. None scored yet. |
 
 The commit history shows when each forecast went up. Each batch of the 350 series also has a stored fingerprint, and a test fails if one old row changes. New months are scored by a monthly job. One scored month proves little, so the point of this page is the record that builds from here.
