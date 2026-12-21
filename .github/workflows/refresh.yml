@@ -25,13 +25,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet; then echo "Nothing changed."; exit 0; fi
-          branch="refresh-$(date +%Y-%m)"
+          branch="refresh-$(date +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add -A
-          git commit -m "Refresh data and live check for $(date +%Y-%m)"
-          git push origin "$branch"
+          git commit -m "Refresh data and live check for $(date +%Y-%m-%d)"
+          git push --force-with-lease origin "$branch"
           python - > body.md <<'PY'
           import json
           lc = json.load(open("live_check.json"))
@@ -41,4 +41,10 @@ jobs:
           for r in lc["scored"]:
               print(f"- {r['month']}: forecast {r['forecast_millions']}, published {r['actual_millions']}, miss {r['miss_pct']:+.2f}%")
           PY
-          gh pr create --title "Refresh data and live check for $(date +%Y-%m)" --body-file body.md
+          {
+            cat body.md
+            echo
+            echo "Open the pull request: https://github.com/${{ github.repository }}/compare/main...$branch?expand=1"
+          } >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --title "Refresh data and live check for $(date +%Y-%m-%d)" --body-file body.md \
+            || echo "PR creation is blocked by repo settings; open it from the compare link"

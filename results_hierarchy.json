@@ -14,137 +14,137 @@
   "mape_pct": {
     "Gradient boosting": {
       "base": {
-        "Canada": 4.2,
-        "Ontario": 4.9,
-        "average_over_all_series": 7.8
+        "Canada": 3.5,
+        "Ontario": 4.7,
+        "average_over_all_series": 7.5
       },
       "bottom-up": {
-        "Canada": 4.4,
-        "Ontario": 4.9,
-        "average_over_all_series": 7.8
+        "Canada": 4.2,
+        "Ontario": 4.7,
+        "average_over_all_series": 7.6
       },
       "optimal combination": {
-        "Canada": 4.2,
-        "Ontario": 4.9,
-        "average_over_all_series": 11.4
+        "Canada": 3.5,
+        "Ontario": 4.5,
+        "average_over_all_series": 10.3
       }
     },
     "Holt-Winters smoothing": {
       "base": {
         "Canada": 3.0,
-        "Ontario": 4.9,
-        "average_over_all_series": 5.5
+        "Ontario": 4.7,
+        "average_over_all_series": 5.4
       },
       "bottom-up": {
-        "Canada": 3.0,
-        "Ontario": 4.9,
-        "average_over_all_series": 5.5
+        "Canada": 2.9,
+        "Ontario": 4.7,
+        "average_over_all_series": 5.4
       },
       "optimal combination": {
         "Canada": 3.0,
-        "Ontario": 4.9,
+        "Ontario": 4.8,
         "average_over_all_series": 5.7
       }
     },
     "Same month last year": {
       "base": {
         "Canada": 2.8,
-        "Ontario": 4.6,
-        "average_over_all_series": 5.7
+        "Ontario": 4.4,
+        "average_over_all_series": 5.6
       },
       "bottom-up": {
         "Canada": 2.8,
-        "Ontario": 4.6,
-        "average_over_all_series": 5.7
+        "Ontario": 4.4,
+        "average_over_all_series": 5.6
       },
       "optimal combination": {
         "Canada": 2.8,
-        "Ontario": 4.6,
-        "average_over_all_series": 5.7
+        "Ontario": 4.4,
+        "average_over_all_series": 5.6
       }
     }
   },
   "forecast_millions_same_month_last_year": {
-    "first_month": "2026-10",
+    "first_month": "2026-11",
     "Canada": [
-      4230,
       3864,
       2975,
       2795,
       2590,
-      3146
+      3146,
+      3874
     ],
     "Prince Edward Island": [
-      35,
       30,
       21,
       23,
       19,
-      24
+      24,
+      29
     ],
     "Nova Scotia": [
-      151,
       137,
       112,
       113,
       93,
-      119
+      119,
+      139
     ],
     "New Brunswick": [
-      125,
       118,
       88,
       76,
       68,
-      78
+      78,
+      91
     ],
     "Quebec": [
-      1047,
       928,
       640,
       613,
       590,
-      666
+      666,
+      918
     ],
     "Ontario": [
-      1401,
       1354,
       1046,
       917,
       812,
-      1048
+      1048,
+      1332
     ],
     "Manitoba": [
-      160,
       133,
       116,
       119,
       110,
-      143
+      143,
+      147
     ],
     "Alberta": [
-      523,
       467,
       370,
       339,
       331,
-      387
+      387,
+      447
     ],
     "British Columbia": [
-      528,
       463,
       411,
       427,
       402,
-      486
+      486,
+      569
     ],
     "Rest of Canada": [
-      260,
       234,
       170,
       167,
       164,
-      195
+      195,
+      201
     ]
   }
 }

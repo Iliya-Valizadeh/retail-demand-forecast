@@ -6,7 +6,7 @@ By Iliya Valizadeh. Built in December 2026 using public data from Statistics Can
 
 ## Live check: did the forecast hold?
 
-I published the forecast below on 17 December 2026, when the data ended in September. Statistics Canada has since released October 2026, so one of the six months can be scored. No refit was done, so this is a true out of sample test. The forecast was $4,230 million. The published figure is $4,244.5 million, a miss of 0.3%, and it is inside the stated range. One month is a small test and proves little. The other five are scored automatically when they appear (see "Monthly refresh" below).
+I published a forecast on 17 December 2026 for October 2026 to March 2027, when the data ended in September. Statistics Canada has since released October 2026, so one of the six months can be scored. No refit was done, so this is a true out of sample test. The forecast was $4,230 million. The published figure is $4,244.5 million, a miss of 0.3%, and it is inside the stated range. One month is a small test and proves little. The other five months are scored automatically when they appear (see "Monthly refresh" below).
 
 <!-- live-check:start -->
 | Month | Forecast | Published | Miss | Inside range |
@@ -18,7 +18,7 @@ I published the forecast below on 17 December 2026, when the data ended in Septe
 
 - Spring is the business. April to July brings 40% of the year's sales. May alone brings 11.4%.
 - Winter is slow. December sales are about 55% of May.
-- Sales are flat. The last six months are 0.3% below the same months a year ago.
+- Sales are flat. The last six months are 0.1% above the same months a year ago.
 - Ontario is a third of the country. It makes up 33.8% of sales.
 
 ## The forecast
@@ -27,14 +27,16 @@ I published the forecast below on 17 December 2026, when the data ended in Septe
 
 | Month | Forecast (Canada) | Likely range |
 |---|---|---|
-| Oct 2026 | $4.2 billion | 4.0 to 4.4 |
 | Nov 2026 | $3.9 billion | 3.7 to 4.1 |
 | Dec 2026 | $3.0 billion | 2.8 to 3.1 |
 | Jan 2027 | $2.8 billion | 2.7 to 2.9 |
 | Feb 2027 | $2.6 billion | 2.5 to 2.7 |
 | Mar 2027 | $3.1 billion | 3.0 to 3.3 |
+| Apr 2027 | $3.9 billion | 3.7 to 4.1 |
 
-In past tests the average miss was 2.8% (mean absolute percentage error). The range column is the forecast plus or minus 5%, which is the 80th percentile of the test errors rounded to a tenth. In that same test 76% of the actual months (110 of 144) landed inside it, a little under the 80% aimed for. The 5% is measured on the same backtest, over 144 forecasts from 24 overlapping starting points, so it is not a fresh test. I left the range at 5% because 76% is close to 80% and the number is easy to state. The data ends in September 2026, which is the latest month Statistics Canada has published.
+I published this forecast on 21 December 2026, with data through October 2026. The 17 December forecast stays on record in `published_forecasts.json` and is the one being scored for November to March.
+
+In past tests the average miss was 2.8% (mean absolute percentage error). The range column is the forecast plus or minus 5%, which is the 80th percentile of the test errors rounded to a tenth. In that same test 77% of the actual months (111 of 144) landed inside it, a little under the 80% aimed for. The 5% is measured on the same backtest, over 144 forecasts from 24 overlapping starting points, so it is not a fresh test. I left the range at 5% because 77% is close to 80% and the number is easy to state. The data ends in October 2026, which is the latest month Statistics Canada has published.
 
 ## Use it as an API
 
@@ -67,13 +69,15 @@ I forecast eight provinces plus "Rest of Canada" (Canada minus those eight: Newf
 
 | Base method | Approach | Canada | Ontario |
 |---|---|---|---|
-| Same month last year | as forecast, bottom-up, or optimal | 2.8% | 4.6% |
-| Holt-Winters | as forecast, bottom-up, or optimal | 3.0% | 4.9% |
-| Gradient boosting | as forecast | 4.2% | 4.9% |
-| Gradient boosting | bottom-up | 4.4% | 4.9% |
-| Gradient boosting | optimal | 4.2% | 4.9% |
+| Same month last year | as forecast, bottom-up, or optimal | 2.8% | 4.4% |
+| Holt-Winters | as forecast | 3.0% | 4.7% |
+| Holt-Winters | bottom-up | 2.9% | 4.7% |
+| Holt-Winters | optimal | 3.0% | 4.8% |
+| Gradient boosting | as forecast | 3.5% | 4.7% |
+| Gradient boosting | bottom-up | 4.2% | 4.7% |
+| Gradient boosting | optimal | 3.5% | 4.5% |
 
-Making the parts add up changed almost nothing. The simple method already adds up, because last year's provinces sum to last year's Canada. Ontario is harder than Canada for every method. The province forecasts are in `results_hierarchy.json`.
+Making the parts add up changed little, and bottom-up made gradient boosting worse for Canada (4.2% against 3.5%). The simple method already adds up, because last year's provinces sum to last year's Canada. Ontario is harder than Canada for every method. The province forecasts are in `results_hierarchy.json`.
 
 ## Monthly refresh
 
@@ -89,9 +93,9 @@ This is industry data for all home improvement stores in Canada. It is not Home 
 
 ## How it was built
 
-1. The ingestion step reads the table and checks it. There are 117 months, none missing, and no bad rows. Anything bad would be set aside and counted.
+1. The ingestion step reads the table and checks it. There are 118 months, none missing, and no bad rows. Anything bad would be set aside and counted.
 2. I compared five methods: "same month last year", Holt-Winters smoothing, gradient boosting, a small Keras neural network (one hidden layer of 8 units) and a Keras LSTM (16 units, on the last 12 months scaled by their seasonal index). The LSTM settings were fixed before the test and not tuned. Each one was tested on 144 forecasts made from 24 different starting points, using only data available at the time.
-3. The simple method had the smallest error. It missed by 2.8% on average, 0.2 points less than Holt-Winters (3.0%), 0.4 less than the Keras LSTM (3.2%), 1.4 less than gradient boosting (4.2%) and 2.0 less than the Keras network (4.8%). Nine years of monthly data is not enough for the learned models to find more than the yearly pattern, so I kept the simple one. The two learned models did worst, most likely because they have about 100 monthly points to learn from and the 2020 to 2021 swings broke the pattern. In the peak season (spring) the Keras network missed by 5.1%, a little better than gradient boosting at 5.3%, and still behind the simple method at 3.3%. The LSTM did best in that season, at 2.9%, but that is one season in 24 overlapping tests, so I would not read much into it.
+3. The simple method had the smallest error. It missed by 2.8% on average, 0.2 points less than Holt-Winters (3.0%), 0.2 less than the Keras LSTM (3.0%), 0.7 less than gradient boosting (3.5%) and 1.8 less than the Keras network (4.6%). The LSTM now ties Holt-Winters. Nine years of monthly data is not enough for the learned models to find more than the yearly pattern, so I kept the simple one. The two other learned models did worst, most likely because they have about 100 monthly points to learn from and the 2020 to 2021 swings broke the pattern. In the peak season (spring) gradient boosting missed by 4.4% and the Keras network by 4.8%, both behind the simple method at 3.3% and Holt-Winters at 3.1%. The LSTM did best in that season, at 2.6%, but that is one season in 24 overlapping tests, so I would not read much into it.
 
 The Keras models need `tensorflow` and are skipped if it is not installed. The script also runs on other provinces and industries, for example `--geo Ontario --code 445` for grocery stores.
 
