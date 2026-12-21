@@ -9,5 +9,5 @@
 - "Rest of Canada" is a leftover. It holds Newfoundland and Labrador, Saskatchewan and the territories, because Statistics Canada hides many of their months. I cannot forecast those places one by one with this table.
 - The API gives a range only for Canada, the one series the backtest measured.
 - The monthly workflow ran once, by hand, on 21 December 2026. The download, checks, refit and test steps worked. The last step could not open a pull request, because the repo setting that lets Actions do so is off. It now writes a compare link to the job summary and tries to open the pull request without failing the job. The 25th is a guess at when the new month is out. If it is not, the run finds no new data and changes nothing.
-- One key in the frozen 17 December entry of `published_forecasts.json` is `2026-12-17` where it should read `2026-12`. Old entries are never edited, so I left it. The live check only scores October so far.
+- The 17 December entry in `published_forecasts.json` was written into that file on 21 December from the results committed on 17 December (commit 07b7343). One key was mistyped as `2026-12-17`. I corrected the key to `2026-12` on 21 December. The value (2,975) is unchanged and matches commit 07b7343.
 - This is industry data, not Home Depot data. I do not know Home Depot's numbers.
