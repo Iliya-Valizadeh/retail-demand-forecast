@@ -2,9 +2,9 @@
 
 Every number in the README comes from `results.json`, `results_hierarchy.json` or `live_check.json`. `python forecast.py` writes the first from
 `raw_statcan_20100056.csv`, `python hierarchy.py` the second, and `python live_check.py` the third (it downloads the newest table). The Keras rows need `tensorflow` installed, otherwise that model is
-skipped and its rows are missing.
+skipped and its rows are missing. A source with no file name is a key in `results.json`.
 
-| Claim | Value | Source key in `results.json` | Command |
+| Claim | Value | Source | Command |
 |---|---|---|---|
 | Months in the data, none missing, none set aside | 118; 0; 0 | `checks.rows`, `checks.missing_months`, `checks.bad_rows_set_aside` | `python forecast.py` |
 | First and last month | 2017-01; 2026-10 | `checks.first`, `checks.last` | `python forecast.py` |
@@ -14,7 +14,7 @@ skipped and its rows are missing.
 | Last 12 months of sales | $47.0 billion | `facts.last_12m_billion` | `python forecast.py` |
 | Last six months against the same months a year ago | +0.1% | `facts.yoy_last_6m_pct` | `python forecast.py` |
 | Ontario share of sales | 33.8% | `facts.ontario_share_pct` | `python forecast.py` |
-| Average miss, same month last year; Holt-Winters; Keras LSTM; gradient boosting; Keras network | 2.8%; 3.0%; 3.0%; 3.5%; 4.6% | `backtest_mape_pct` | `python forecast.py` |
+| Average miss, same month last year; Holt-Winters; Keras LSTM; gradient boosting; Keras network | 2.8%; 3.0%; 3.0%; 3.5%; 4.6% | `results.json#backtest_mape_pct` | `python forecast.py` |
 | Average miss in the April to July peak, same order | 3.3%; 3.1%; 2.6%; 4.4%; 4.8% | `backtest_peak_season_mape_pct` | `python forecast.py` |
 | Gaps in the README (0.2, 0.2, 0.7 and 1.8 points less than Holt-Winters, Keras LSTM, gradient boosting and Keras network) | 0.2; 0.2; 0.7; 1.8 | Differences of the listed errors in `backtest_mape_pct` (3.0, 3.0, 3.5, 4.6 minus 2.8) | `python forecast.py` |
 | Forecasts per method | 144, from 24 starting points | `backtest_forecasts`, `N_ORIGINS` in `forecast.py` | `python forecast.py` |
@@ -22,7 +22,7 @@ skipped and its rows are missing.
 | Share of the 144 test forecasts inside that range (111 of 144) | 77.1% against an 80% target | `range_coverage.coverage` | `python forecast.py` |
 | LSTM settings: 16 units, 12 month window, 60 epochs, seed 0 | fixed before the test | `keras_lstm`, `LSTM_WINDOW` in `forecast.py` | `python forecast.py` |
 | Forecast published 21 December 2026, Nov 2026 to Apr 2027 (millions) | 3864; 2975; 2795; 2590; 3146; 3874 | `forecast_millions` | `python forecast.py` |
-| Live check: forecast for Oct 2026, published value, miss, inside the range | 4,230; 4,244.5 (million); -0.3% (-0.34%); yes (4,018 to 4,442) | `scored[0]` in `live_check.json` | `python live_check.py` |
+| Live check: forecast for Oct 2026, published value, miss, inside the range | 4,230; 4,244.5 (million); 0.3% too low (-0.34%); yes (4,018 to 4,442) | `live_check.json#scored.0` | `python live_check.py` |
 | Forecasts were published 17 December 2026 (data through 2026-09, covers Oct 2026 to Mar 2027) and 21 December 2026 (data through 2026-10, covers Nov 2026 to Apr 2027) | 2026-12-17; 2026-09; 2026-12-21; 2026-10 | `published_forecasts.json`, git date of the commit that wrote `results.json` | `git log -1 --format=%cd -- results.json` |
 | Province backtest: Canada and Ontario average miss for each base method and approach | see README table | `mape_pct` in `results_hierarchy.json` | `python hierarchy.py` |
 | Bottom series for the province forecasts | 8 provinces plus Rest of Canada | `bottom_series` in `results_hierarchy.json` | `python hierarchy.py` |
