@@ -1,0 +1,106 @@
+{
+  "One shared model": {
+    "average_miss": 6.299178525860268,
+    "simple_average_miss": 7.625455170177377,
+    "dollar_miss": 5.341744617778633,
+    "simple_dollar_miss": 6.91609189636517,
+    "average_gain": 1.326276644317109,
+    "dollar_gain": 1.5743472785865373,
+    "ranges": {
+      "average_gain": [
+        0.9241695409688102,
+        1.6985407319015016
+      ],
+      "dollar_gain": [
+        0.9867913362941363,
+        2.2028194741561657
+      ]
+    },
+    "series": 160,
+    "series_ahead": 138,
+    "forecasts": 23040
+  },
+  "BigQuery ML ARIMA_PLUS": {
+    "average_miss": 6.684228126751189,
+    "simple_average_miss": 7.625455170177377,
+    "dollar_miss": 5.258365882490866,
+    "simple_dollar_miss": 6.9160918963651685,
+    "average_gain": 0.9412270434261876,
+    "dollar_gain": 1.6577260138743029,
+    "ranges": {
+      "average_gain": [
+        0.3930725870784668,
+        1.4622652953671669
+      ],
+      "dollar_gain": [
+        0.8591963428291002,
+        2.5995349986001455
+      ]
+    },
+    "series": 160,
+    "series_ahead": 108,
+    "forecasts": 23040
+  },
+  "provinces": [
+    "Alberta",
+    "British Columbia",
+    "Manitoba",
+    "New Brunswick",
+    "Newfoundland and Labrador",
+    "Northwest Territories",
+    "Nova Scotia",
+    "Nunavut",
+    "Ontario",
+    "Prince Edward Island",
+    "Quebec",
+    "Saskatchewan",
+    "Yukon"
+  ],
+  "store_types": [
+    "441",
+    "44111",
+    "44112",
+    "4412",
+    "4413",
+    "444",
+    "445",
+    "44511",
+    "44513",
+    "4452",
+    "4453",
+    "4491",
+    "44911",
+    "44912",
+    "4492",
+    "455",
+    "456",
+    "457",
+    "458",
+    "4581",
+    "4582",
+    "4583",
+    "459A",
+    "459B"
+  ],
+  "home_improvement_leaves": {
+    "average_miss": 5.517786881849877,
+    "simple_average_miss": 5.554082760542292,
+    "dollar_miss": 4.961799715246339,
+    "simple_dollar_miss": 4.76360278015419,
+    "average_gain": 0.036295878692415684,
+    "dollar_gain": -0.19819693509214886,
+    "ranges": {
+      "average_gain": [
+        -0.6853266623665366,
+        0.640844413250997
+      ],
+      "dollar_gain": [
+        -1.2573782013862052,
+        0.7786218545721509
+      ]
+    },
+    "series": 8,
+    "series_ahead": 3,
+    "forecasts": 1152
+  }
+}

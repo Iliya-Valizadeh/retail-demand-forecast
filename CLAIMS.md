@@ -52,5 +52,9 @@ A source with no file name is a key in `results.json`.
 | 350 series, BigQuery ML ARIMA_PLUS: average miss, all 24; simple rule; latest 12; simple rule | 6.00%; 7.01%; 5.78%; 6.75% | `results_global.json` | `python global_model.py` |
 | 350 series, BigQuery ML ARIMA_PLUS: series ahead of the simple rule; starting points ahead; forecasts tested | 257 of 350; 22 of 24; 50,400 | `results_global.json#all_series_full_24_origins` | `python global_model.py` |
 | 350 series, BigQuery ML ARIMA_PLUS: gain over the simple rule in points and 95% interval | 1.01 (0.73 to 1.28) | `results_global.json#all_series_full_24_origins` | `python global_model.py` |
+| 160 series that don't overlap, simple rule: average miss; missed dollars per $100 | 7.63%; $6.92 | `results_leaf_series.json` | `python leaf_series.py` |
+| 160 series that don't overlap, ARIMA_PLUS: average miss; missed dollars per $100; series ahead | 6.68%; $5.26; 108 of 160 | `results_leaf_series.json` | `python leaf_series.py` |
+| 160 series that don't overlap, shared model: average miss; missed dollars per $100; series ahead | 6.30%; $5.34; 138 of 160 | `results_leaf_series.json` | `python leaf_series.py` |
+| Shared model's gain in missed dollars per $100, 95% interval | 1.57 (0.99 to 2.20) | `results_leaf_series.json` | `python leaf_series.py` |
 | Settings check on 12 earlier starting points, average miss over the 350 series: chosen settings; same month last year; keeping the 2020 to 2021 months | 6.71%; 8.17%; 7.00% | `average_miss_pct` in `tuning_global.json` | `python tune_global.py` |
 | BigQuery ML run: models trained; series; rows written; MB billed | 24; 350; 50,400; 1,208.0 | `gcp/reports/arima_plus_run.json` | `python gcp/bq_arima.py --project YOUR_PROJECT` |

@@ -103,6 +103,16 @@ The simple rule is hard to beat for home improvement stores. So I asked a bigger
 
 The shared model cut the average miss by 1.33 points (95% interval 0.95 to 1.69). It was ahead at all 24 starting points. I published its forecasts for all 350 series in [`published_all_series.csv`](published_all_series.csv), next to the simple rule, so both get scored on the same months. The 350 series overlap, because Canada is the sum of its provinces, so they are not 350 separate wins.
 
+So I checked it again with no sale counted twice (`leaf_series.py`). That leaves 160 series, each one a single province and a single store type. I also counted it in dollars, where a big store type weighs more than a small one:
+
+| Method, 160 series that don't overlap | Average miss | Missed dollars per $100 sold | Series where it beat the simple rule |
+|---|---|---|---|
+| Same month last year | 7.63% | $6.92 | |
+| BigQuery ML ARIMA_PLUS | 6.68% | $5.26 | 108 of 160 |
+| One shared model | 6.30% | $5.34 | 138 of 160 |
+
+The gain holds both ways. The shared model saves 1.57 missed dollars per $100 sold (95% interval 0.99 to 2.20). In dollars the two models are about the same.
+
 It did not help home improvement stores, the one series this page is about. For Canada the simple rule still stands:
 
 | Method, Canada home improvement | Average miss, all 24 | Average miss, latest 12 |
