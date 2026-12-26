@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import global_model as gm  # noqa: E402
 import leaf_series as ls  # noqa: E402
 
 RESULTS = json.loads((ROOT / "results_leaf_series.json").read_text(encoding="utf-8"))
@@ -23,8 +24,8 @@ def test_only_the_smallest_pieces_are_kept():
 
 
 def test_kept_series_never_hold_each_other():
-    table = pd.read_csv(ls.ARIMA, dtype={"naics_code": str})
-    keep = ls.leaves(list(dict.fromkeys(zip(table.geo, table.naics_code, strict=True))))
+    panel = gm.load_panel_all()
+    keep = ls.leaves([key for key, full in zip(panel["cols"], panel["full_mask"], strict=True) if full])
     assert len(keep) == RESULTS["One shared model"]["series"]
     for geo, code in keep:
         assert not any(g == geo and c != code and c.startswith(code) for g, c in keep)
